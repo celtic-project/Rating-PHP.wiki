@@ -1,0 +1,9 @@
+## Version history
+
+| Version | Date      | Description   |
+| ---     | ---       | ---           |
+| 1.0.00  | 2 January 2013 | Initial release |
+| 1.0.01  | 17 January 2013 | Minor update |
+| 1.1.00  | 5 June 2013 | Added Outcomes service option |
+| 1.2.00  | 20 May 2015 | Updated to use class method overrides rather than callback functions<br>LTI endpoint renamed from launch.php to connect.php<br>Added support for Content-Item selection messages |
+| 3.0.0   | 13-Mar-19 | Update for new version of LTI class library |
