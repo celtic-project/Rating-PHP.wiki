@@ -68,3 +68,27 @@ The `connect.php` endpoint for this application also accepts *ContentItemSelecti
 * frame
 
 The placement selected will be the first one from the above list which was offered. Only a single list can be created at a time.
+
+## Share keys
+
+Using a `share key` allows you to share a rating list with users from more than one resource link.  These resource links might be:
+
+* other links from within the same course;
+* links from other courses in the same VLE; or even
+* links from a different VLE within the same institution or outside.
+
+![Generate a new share key](images/newshare.gif)
+
+To invite another resource link to share a rating list:
+
+1. use the button on the page of the rating list to be shared to generate a new share key (you may choose to pre-approve the share or leave it to be approved once the key has been initialised, see below);
+1. send the share key to an instructor for the other resource link.
+
+On receipt of the share key string (e.g. "share_key=xyz"), an instructor with access to the other resource link should:
+
+1. if it does not already exist, create an LTI link to the same instance of the `Rating` application (using their own consumer key and secret if different);
+1. add the share key string to the custom parameters for the resource link;
+1. initialise the share by clicking on the link to launch the `Rating` application;
+1. if the share has not been pre-approved the connection will fail and they should notify the original instructor so that the share can be approved on the page of the rating list being shared.
+
+Once the share has been approved all users from the other resource link will be directed into the same rating list.  WHen opening the rating list being shared, instructors will see a list of the other resource links which share it.  The list has options to approve/suspend the sharing with a specific resource link, or to cancel the share request completely.  Instructors opening the rating list from the resource links which are sharing the list do not have access to view or manage the shares.
