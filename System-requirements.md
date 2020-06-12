@@ -1,6 +1,6 @@
 The *Rating* application is written in PHP and has the following dependencies:
 
-* [PHP LTI class library](https://github.com/celtic/LTI-PHP) - for handling the LTI-related connections
+* [PHP LTI class library](https://github.com/celtic-project/LTI-PHP) - for handling the LTI-related connections
 * [RateIt](http://rateit.codeplex.com/) - a JQuery (star) rating plugin
 * [JQuery](http://jquery.com/) - JavaScript library
 
