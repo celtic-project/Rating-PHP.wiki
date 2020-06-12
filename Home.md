@@ -12,4 +12,5 @@
     * Rating items
     * Ratings and outcomes
     * Content-item messages
+    * Share keys
 * [[Version history]]
