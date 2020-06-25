@@ -40,7 +40,7 @@ Alternate rows within the list of items are given a different background colour;
 
 A new item can be added by entering its details in the form provided at the bottom of the page. Items can be re-ordered by selecting a new position for an item from the drop-down list provided. An existing item definition can be edited by clicking on the edit icon in the Options column of the table. This will add its details in the table at the bottom of the page; click on the Update item button to save any changes, or click on Cancel to clear the form. Click on the delete icon in the Options column to delete an existing item definition.
 
-If the VLE supports the `Memberships` service, then a `Show user list` button is displayed.  Clicking this button will refresh the page with a list of users enrolled in the course and show whether they have a student role and, if so, how many items they have rated.
+If the VLE supports the *Memberships* service, then a `Show user list` button is displayed.  Clicking this button will refresh the page with a list of users enrolled in the course and show whether they have a student role and, if so, how many items they have rated.
 
 ![Sample users list](images/users.gif)
 
