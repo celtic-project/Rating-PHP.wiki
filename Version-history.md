@@ -8,3 +8,4 @@
 | 1.2.00  | 20 May 2015 | Updated to use class method overrides rather than callback functions<br>LTI endpoint renamed from launch.php to connect.php<br>Added support for Content-Item selection messages |
 | 3.0.0   | 13-Mar-19 | Update for new version of LTI class library |
 | 3.1.0   | 11-Jun-20 | Added share key option |
+| 3.2.0   | 25-Jun-20 | Added functionality to demonstrate use of the Memberships and Line Item services<br>Added support for configuring API hooks |
