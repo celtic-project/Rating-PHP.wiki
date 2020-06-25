@@ -13,7 +13,7 @@ Administrators should access the `<app_path>/admin/` (where `<app_path>` is the 
 | Enable from	| Date/time from which launch requests for this consumer key will be accepted (e.g. 1-Jan-2013 00:00	| No	| None |
 | Enable until	| Date/time until which launch requests for this consumer key will be accepted (e.g. 31-Jan-2013 23:59	| No	| None |
 | Protected?	| Whether launch requests from this tool consumer should only be accepted if the same GUID value is passed	| No	| No |
-| Properties  | Name and value pairs for the consumer settings, such as the those used to configure an [API hook](https://github.com/celtic-project/LTI-PHP/wiki/API-hooks) | No  | None |
+| Properties  | Name and value pairs for the consumer settings, such as those used to configure an [API hook](https://github.com/celtic-project/LTI-PHP/wiki/API-hooks) | No  | None |
 
 For a tool consumer to be marked as available it must be both enabled and the current time must fall between any enable from/until dates specified. If a tool consumer is not available, its row in the table will be displayed with a grey background. The version column is completed with data provided by an LTI launch request; the tool consumer GUID is displayed when placing the mouse over the value.
 
