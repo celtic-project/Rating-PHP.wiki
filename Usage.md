@@ -10,10 +10,33 @@ Administrators should access the `<app_path>/admin/` (where `<app_path>` is the 
 | Key	| A unique string to identify the VLE connecting to the application	| Yes	| None |
 | Secret	| A secret used to secure the LTI launch	| Yes	| A random string |
 | Enabled?	| Whether launch requests from this tool consumer should be accepted	| No	| No |
-| Enable from	| Date/time from which launch requests for this consumer key will be accepted (e.g. 1-Jan-2013 00:00	| No	| None |
-| Enable until	| Date/time until which launch requests for this consumer key will be accepted (e.g. 31-Jan-2013 23:59	| No	| None |
+| Enable from	| Date/time from which launch requests for this consumer key will be accepted (e.g. 1-Jul-2020 00:00	| No	| None |
+| Enable until	| Date/time until which launch requests for this consumer key will be accepted (e.g. 31-Jul-2020 23:59	| No	| None |
 | Protected?	| Whether launch requests from this tool consumer should only be accepted if the same GUID value is passed	| No	| No |
 | Properties  | Name and value pairs for the consumer settings, such as those used to configure an [API hook](https://github.com/celtic-project/LTI-PHP/wiki/API-hooks) | No  | None |
+| Debug mode?  | Whether debug-level logging should be enabled for connections using this platform | No  | No |
+
+If LTI 1.3 is selected as the LTI version, the key and secret fields are hidden and replaced with the following:
+
+![Manage LTI 1.3 Platform form](images/admin2.gif)
+
+| Name	| Description	| Required?	| Default value |
+| ---   | ---           | ---           | ---           |
+| Platform ID              | The platform's Platform ID | No | None |
+| Client ID                | The platform's Client ID | No | None |
+| Deployment ID            | The platform's Deployment ID | No | None |
+| Authorization server ID  | The platform's ID to use when making requests to its Authorization server | No | None |
+| Authentication URL       | The platform's Authentication request endpoint | No | None |
+| Access token URL         | The platform's Access Token service endpoint | No | None |
+| Public key               | The platform's public key in PEM format | No | None |
+| JSON webkey URL (jku)    | The platform's endpoint for retrieving its public keys | No | None |
+
+These values should be provided by the platform.  Note that:
+
+1. A Platform ID, Client ID and a Deployment ID must all be specified
+1. The Authorization server ID will default to the Access token URL is left blank
+1. Only one or other of the JSON webkey URL and the public key is needed; it is not necessary to specify both (use whichever is provided by the platform)
+1. A platform may be defined with both LTi 1.0/1.1/1.2 credentials and values for supporting LTI 1.3; the tool will then accept requests using any version of LTI
 
 For a tool consumer to be marked as available it must be both enabled and the current time must fall between any enable from/until dates specified. If a tool consumer is not available, its row in the table will be displayed with a grey background. The version column is completed with data provided by an LTI launch request; the tool consumer GUID is displayed when placing the mouse over the value.
 

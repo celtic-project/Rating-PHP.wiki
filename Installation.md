@@ -56,18 +56,26 @@ In addition, the tables used by the LTI class library are also used.
 
 The following application settings may be specified in the *config.php* file (use the *config-dist.php* file as a template):
 
-* APP_NAME - the name of the application is used in the HTML page headers
-* SESSION_NAME - a session cookie is used to manage access to the application, it may be given any name
-* VERSION - the version number of the application source files
+* `APP_NAME` - the name of the application is used in the HTML page headers
+* `SESSION_NAME` - a session cookie is used to manage access to the application, it may be given any name
+* `VERSION` - the version number of the application source files
 
 The database connection is configured through the following settings:
 
-* DB_NAME - a PDO connection string such as '''mysql:dbname=MyDb;host=localhost''' or '''sqlite:php-rating.sqlitedb'''
-* DB_USERNAME - the database username with SELECT, INSERT, UPDATE and DELETE privileges for the database tables used by the application
-* DB_PASSWORD - the password for the database user
-* DB_TABLENAME_PREFIX - an optional prefix to insert before each table name
+* `DB_NAME` - a PDO connection string such as '''mysql:dbname=MyDb;host=localhost''' or '''sqlite:php-rating.sqlitedb'''
+* `DB_USERNAME` - the database username with SELECT, INSERT, UPDATE and DELETE privileges for the database tables used by the application
+* `DB_PASSWORD` - the password for the database user
+* `DB_TABLENAME_PREFIX` - an optional prefix to insert before each table name
 
 (The DB_USERNAME and DB_PASSWORD settings should be left empty for an SQLite database connection.)
+
+### Version 4
+
+Version 4 of this application adds the following configuration settings to add support for LTI 1.3:
+
+* `SIGNATURE_METHOD` - the signature method to use when signing JWTs (this would normally be `RS256` which is the standard method prescribed in the LTI specification); the method will be used for all platforms
+* `KID` - a random string to use as the key ID value when signing JWTs
+* `PRIVATE_KEY` - the key to use when signing messages and service requests to platforms; this should be in PEM format
 
 ## Restrict access
 

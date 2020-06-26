@@ -9,3 +9,4 @@
 | 3.0.0   | 13-Mar-19 | Update for new version of LTI class library |
 | 3.1.0   | 11-Jun-20 | Added share key option |
 | 3.2.0   | 25-Jun-20 | Added functionality to demonstrate use of the Memberships and Line Item services<br>Added support for configuring API hooks |
+| 4.0.0   | 26-Jun-20 | Added support for LTI 1.3<br>Debug mode can be set per platform |
