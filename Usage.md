@@ -75,8 +75,9 @@ If a student launches a link to the Rating application from within their course,
 
 ![Sample Item Rating page](images/student.gif)
 
-A student may rate an item by clicking on the appropriate star; it an increment step less than one has been selected for the item then the student should click on the appropriate section of the star. The numeric value of the rating is displayed when the mouse is hovered over the stars. A student is only permitted to rate each item once.
-Ratings and outcomes
+A student may rate an item by clicking on the appropriate star; if an increment step less than one has been selected for the item then the student should click on the appropriate section of the star. The numeric value of the rating is displayed when the mouse is hovered over the stars. A student is only permitted to rate each item once.
+
+## Ratings and outcomes
 
 If a resource link supports the LTI Outcomes service then the associated gradebook column is used to record the proportion of visible items each student has rated. This means that the grades column will be updated when the following events occur:
 
@@ -88,7 +89,7 @@ If a change leads to no items being visible then any gradebook entries will be d
 
 Note, this is just one way in which the application could link a student's activity to an LTI outcome value between 0 and 1 and has been added to illustrate the use of the Outcomes service.
 
-If the Line Item service is also supported, then a new line item is created in the VLE course for each item and the student's rating value is saved in it.  This line item will be deleted if the item is deleted.
+If the Line Item service is also supported, then a new line item is created in the VLE course for each visible item and the student's rating value is saved in it.  This line item will be deleted if the item is deleted or its visibility is disabled.
 
 ## Content-item messages
 
