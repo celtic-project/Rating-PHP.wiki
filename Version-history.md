@@ -11,3 +11,4 @@
 | 3.2.0   | 25-Jun-20 | Added functionality to demonstrate use of the Memberships and Line Item services<br>Added support for configuring API hooks |
 | 4.0.0   | 26-Jun-20 | Added support for LTI 1.3<br>Debug mode can be set per platform |
 | 4.0.1   | 22-Jul-20 | More complete management of lineitems<br>Improved identification of application path |
+| 4.0.2   | 26-Sep-20 | Update references to deprecated classes<br>Sign content-item return mesage using tool object<br>Fix settiing of LTI version in session |
