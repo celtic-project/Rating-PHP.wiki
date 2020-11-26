@@ -1,19 +1,19 @@
 ## Manage tool consumers
 
-Administrators should access the `<app_path>/admin/` (where `<app_path>` is the URL to the application) page to manage the tool consumers which are permitted to use the application. The page displays a list of defined tool consumers in name order.
+Administrators should access the `<app_path>/admin/` (where `<app_path>` is the URL to the application) page to manage the platforms which are permitted to use the application. The page displays a list of defined tool platforms in name order.
 
-![Sample Manage Tool Consumers page](images/admin.gif)
+![Sample Manage Platforms page](images/admin.gif)
 
 | Name	| Description	| Required?	| Default value |
 | ---   | ---           | ---           | ---           |
-| Name	| A display name for this tool consumer entry	| Yes	| None |
+| Name	| A display name for this tool platform entry	| Yes	| None |
 | Key	| A unique string to identify the VLE connecting to the application	| Yes	| None |
 | Secret	| A secret used to secure the LTI launch	| Yes	| A random string |
-| Enabled?	| Whether launch requests from this tool consumer should be accepted	| No	| No |
+| Enabled?	| Whether launch requests from this platform should be accepted	| No	| No |
 | Enable from	| Date/time from which launch requests for this consumer key will be accepted (e.g. 1-Jul-2020 00:00	| No	| None |
 | Enable until	| Date/time until which launch requests for this consumer key will be accepted (e.g. 31-Jul-2020 23:59	| No	| None |
-| Protected?	| Whether launch requests from this tool consumer should only be accepted if the same GUID value is passed	| No	| No |
-| Properties  | Name and value pairs for the consumer settings, such as those used to configure an [API hook](https://github.com/celtic-project/LTI-PHP/wiki/API-hooks) | No  | None |
+| Protected?	| Whether launch requests from this platform should only be accepted if the same GUID value is passed	| No	| No |
+| Properties  | Name and value pairs for the platform settings, such as those used to configure an [API hook](https://github.com/celtic-project/LTI-PHP/wiki/API-hooks) | No  | None |
 | Debug mode?  | Whether debug-level logging should be enabled for connections using this platform | No  | No |
 
 If LTI 1.3 is selected as the LTI version, the key and secret fields are hidden and replaced with the following:
@@ -38,11 +38,22 @@ These values should be provided by the platform.  Note that:
 1. Only one or other of the JSON webkey URL and the public key is needed; it is not necessary to specify both (use whichever is provided by the platform)
 1. A platform may be defined with both LTi 1.0/1.1/1.2 credentials and values for supporting LTI 1.3; the tool will then accept requests using any version of LTI
 
-For a tool consumer to be marked as available it must be both enabled and the current time must fall between any enable from/until dates specified. If a tool consumer is not available, its row in the table will be displayed with a grey background. The version column is completed with data provided by an LTI launch request; the tool consumer GUID is displayed when placing the mouse over the value.
+For a platform to be marked as available it must be both enabled and the current time must fall between any enable from/until dates specified. If a platform is not available, its row in the table will be displayed with a grey background. The version column is completed with data provided by an LTI launch request; the tool consumer GUID is displayed when placing the mouse over the value.
 
-A new tool consumer can be added by entering its details in the form provided at the bottom of the page. An existing tool consumer definition can be edited by clicking on the edit icon in the Options column of the table. This will add its details in the table at the bottom of the page; click on the Update consumer button to save any changes, or click on Cancel to clear the form. Click on the delete icon in the Options column to delete an existing tool consumer definition.
+A new platform can be added by entering its details in the form provided at the bottom of the page. An existing platform definition can be edited by clicking on the edit icon in the Options column of the table. This will add its details in the table at the bottom of the page; click on the Update platform button to save any changes, or click on Cancel to clear the form. Click on the delete icon in the Options column to delete an existing platforms definition.
 
 The launch URL (`<app_path>/connect.php`), consumer key and secret should be communicated by a secure means to the administrator of the VLE for which they were created so that they can be used to add the Rating application to their system.
+
+### Dynamic registration
+
+The registration URL (`<app_path>/connect.php`) can be used in Moodle 3.10+ to initiate a dynamic registration of the tool with the platform.  This will automatically share the tool's LTI 1.3 details with the platform and add a platform definition to the tool.  By default the new platform will not be enabled, but the following settings can be used to alter that:
+
+| Name | Description | Example | Default value |
+| ---   | ---        | ---     | ---           |
+| AUTO_ENABLE | When `true` newly registered platforms will be automatically enabled | true | false |
+| ENABLE_FOR_DAYS | When the auto-enabling option is being used, this option can be used to set the number of days for which the platform will be enabled | 14 | NA |
+
+You can copy the example entries from the `config-dist.php` file.
 
 ## Manage rating items
 
@@ -93,7 +104,7 @@ If the Line Item service is also supported, then a new line item is created in t
 
 ## Content-item messages
 
-The `connect.php` endpoint for this application also accepts *ContentItemSelectionRequest* messages. In this situation the normal instructor page has additional buttons at the bottom to save the item to the tool consumer or to cancel the creation of an item. The former button is only enabled when the list has at least one item in it so as to prevent links to empty lists from being created. A placement will be included in the content-item definition returned to the tool consumer if at least one of the following document targets was offered in the message received:
+The `connect.php` endpoint for this application also accepts *ContentItemSelectionRequest* messages. In this situation the normal instructor page has additional buttons at the bottom to save the item to the platform or to cancel the creation of an item. The former button is only enabled when the list has at least one item in it so as to prevent links to empty lists from being created. A placement will be included in the content-item definition returned to the platform if at least one of the following document targets was offered in the message received:
 
 * overlay
 * popup
