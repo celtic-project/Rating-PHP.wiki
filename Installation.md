@@ -54,13 +54,7 @@ In addition, the tables used by the LTI class library are also used.
 
 ## Configuration
 
-The following application settings may be specified in the *config.php* file (use the *config-dist.php* file as a template):
-
-* `APP_NAME` - the name of the application is used in the HTML page headers
-* `SESSION_NAME` - a session cookie is used to manage access to the application, it may be given any name
-* `VERSION` - the version number of the application source files
-
-The database connection is configured through the following settings:
+The following database configuration settings may be specified in the *config.php* file (use the *config-dist.php* file as a template):
 
 * `DB_NAME` - a PDO connection string such as '''mysql:dbname=MyDb;host=localhost''' or '''sqlite:php-rating.sqlitedb'''
 * `DB_USERNAME` - the database username with SELECT, INSERT, UPDATE and DELETE privileges for the database tables used by the application
@@ -76,6 +70,11 @@ Version 4 of this application adds the following configuration settings to add s
 * `SIGNATURE_METHOD` - the signature method to use when signing JWTs (this would normally be `RS256` which is the standard method prescribed in the LTI specification); the method will be used for all platforms
 * `KID` - a random string to use as the key ID value when signing JWTs
 * `PRIVATE_KEY` - the key to use when signing messages and service requests to platforms; this should be in PEM format
+
+Version 4.1 of this application adds the following configuration settings to add support for dynamic registration (see the [[Usage]] page for more details):
+
+* `AUTO_ENABLE` - When `true` newly registered platforms will be automatically enabled
+* `ENABLE_FOR_DAYS` - When the auto-enabling option is being used, this option can be used to set the number of days for which the platform will be enabled
 
 ## Restrict access
 

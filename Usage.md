@@ -80,6 +80,10 @@ If the VLE supports the *Memberships* service, then a `Show user list` button is
 
 If the VLE also provides group information, a list of the group sets and the names of the groups with at least one member is shown (for information only).
 
+If the VLE supports the LineItem service, then a `Show line item list` button is displayed.  Clicking this button will refresh the page with a list of the tool's line items associated with the course.
+
+![Sample users list](images/lineitems.gif)
+
 ## Rating items
 
 If a student launches a link to the Rating application from within their course, a page listing the items to be rated is displayed. The list displayed is specific to the link which was followed.
