@@ -14,3 +14,4 @@
 | 4.0.2   | 26-Sep-20 | Update references to deprecated classes<br>Sign content-item return mesage using tool object<br>Fix settiing of LTI version in session |
 | 4.1.0   | 26-Nov-20 | Improved method for calculating the application's path<br>Added support for the LTI 1.3 dynamic registration process available in Moodle 3.10 |
 | 4.2.0   | 12-May-22 | Added sample service requests for line items<br>Fix bug with LTI 1.3 deep linking responses<br>Added scope for Course Groups service<br>Rearrange location of configuration settings<br>Add URLs to generate Canvas configurations |
+| 5.0.0   | 31-Jul-23 | Updated to use version 5 of the PHP LTI class library for PHP 8.1<br>Added latest releases of dependent JavaScript libraries |

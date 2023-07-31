@@ -63,6 +63,10 @@ The following database configuration settings may be specified in the *config.ph
 
 (The DB_USERNAME and DB_PASSWORD settings should be left empty for an SQLite database connection.)
 
+### Version 5
+
+Version 5 of this application is an update for PHP 8.1 and so now requires the version 5 (or later) of the PHP LTI class library.  It also updates the underlying JavaScipt libraries to their latest releases.
+
 ### Version 4
 
 Version 4 of this application adds the following configuration settings to add support for LTI 1.3:
