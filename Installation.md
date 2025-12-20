@@ -50,18 +50,16 @@ ALTER TABLE rating
 
 In addition, the tables used by the LTI class library are also used.
 
-**When using a MySQL or SQLite database the required database tables are created automatically when calling the Manage tool consumers page (provided the database user has the CREATE privilege).**
+**When using a MySQL database the required database tables are created automatically when calling the Manage tool consumers page (provided the database user has the CREATE privilege).**
 
 ## Configuration
 
 The following database configuration settings may be specified in the *config.php* file (use the *config-dist.php* file as a template):
 
-* `DB_NAME` - a PDO connection string such as '''mysql:dbname=MyDb;host=localhost''' or '''sqlite:php-rating.sqlitedb'''
+* `DB_NAME` - a PDO connection string such as '''mysql:dbname=MyDb;host=localhost'''
 * `DB_USERNAME` - the database username with SELECT, INSERT, UPDATE and DELETE privileges for the database tables used by the application
 * `DB_PASSWORD` - the password for the database user
 * `DB_TABLENAME_PREFIX` - an optional prefix to insert before each table name
-
-(The DB_USERNAME and DB_PASSWORD settings should be left empty for an SQLite database connection.)
 
 ### Version 5
 
